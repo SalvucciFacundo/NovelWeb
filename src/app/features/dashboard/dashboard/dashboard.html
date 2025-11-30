@@ -1,0 +1,209 @@
+<div class="dashboard-container container">
+  <header class="dashboard-header">
+    <div class="welcome-section">
+      <h1>¡Bienvenido de nuevo, <span class="neon-text">{{ user()?.displayName || 'Autor' }}</span>!</h1>
+      <p class="subtitle">¿Listo para continuar tu viaje narrativo?</p>
+    </div>
+    <button mat-flat-button class="btn-primary glow-effect" (click)="createNovel()">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      Crear novela
+    </button>
+  </header>
+
+  <!-- Stats Overview -->
+  <section class="stats-overview">
+    <div class="stat-card card hover-glow-blue">
+      <div class="icon-box">
+        <i class="fa-solid fa-book"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats().totalNovels }}</h3>
+        <p>Novelas Totales</p>
+      </div>
+    </div>
+
+    <div class="stat-card card hover-glow-purple">
+      <div class="icon-box">
+        <i class="fa-solid fa-check-circle"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats().publishedNovels }}</h3>
+        <p>Publicadas</p>
+      </div>
+    </div>
+
+    <div class="stat-card card hover-glow-pink">
+      <div class="icon-box">
+        <i class="fa-solid fa-file-lines"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats().draftNovels }}</h3>
+        <p>Borradores</p>
+      </div>
+    </div>
+
+    <div class="stat-card card hover-glow-green">
+      <div class="icon-box">
+        <i class="fa-solid fa-eye"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats().totalViews }}</h3>
+        <p>Vistas Totales</p>
+      </div>
+    </div>
+
+    <div class="stat-card card hover-glow-orange">
+      <div class="icon-box">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats().totalLikes }}</h3>
+        <p>Me Gusta</p>
+      </div>
+    </div>
+
+    <div class="stat-card card hover-glow-yellow">
+      <div class="icon-box">
+        <i class="fa-solid fa-star"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats().avgRating || 'N/A' }}</h3>
+        <p>Rating Promedio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Tabs -->
+  <section class="novels-section">
+    <div class="section-header">
+      <h2 class="section-title">Tus obras</h2>
+      <div class="filter-tabs">
+        <button 
+          class="filter-tab" 
+          [class.active]="selectedFilter() === 'all'"
+          (click)="setFilter('all')">
+          Todas ({{ stats().totalNovels }})
+        </button>
+        <button 
+          class="filter-tab" 
+          [class.active]="selectedFilter() === 'published'"
+          (click)="setFilter('published')">
+          Publicadas ({{ stats().publishedNovels }})
+        </button>
+        <button 
+          class="filter-tab" 
+          [class.active]="selectedFilter() === 'draft'"
+          (click)="setFilter('draft')">
+          Borradores ({{ stats().draftNovels }})
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+      <div class="loading-state">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <p>Cargando tus novelas...</p>
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (!isLoading() && filteredNovels().length === 0) {
+      <div class="empty-state">
+        <i class="fa-solid fa-book-open"></i>
+        <h3>No tienes novelas aún</h3>
+        <p>¡Comienza tu viaje creativo creando tu primera novela!</p>
+        <button mat-flat-button class="btn-primary" (click)="createNovel()">
+          <i class="fa-solid fa-plus"></i>
+          Crear mi primera novela
+        </button>
+      </div>
+    }
+
+    <!-- Novels Grid -->
+    @if (!isLoading() && filteredNovels().length > 0) {
+      <div class="novels-grid">
+        @for (novel of filteredNovels(); track novel.id) {
+          <div class="novel-card card">
+            <div class="card-image">
+              @if (novel.coverUrl) {
+                <img [src]="novel.coverUrl" [alt]="novel.title" class="cover-img">
+              } @else {
+                <div class="placeholder-cover">
+                  <i class="fa-solid fa-book"></i>
+                </div>
+              }
+              <div class="overlay"></div>
+              <span class="status-badge" [class]="novel.status">
+                {{ getStatusLabel(novel.status) }}
+              </span>
+            </div>
+            
+            <div class="card-content">
+              <h3>{{ novel.title }}</h3>
+              <p class="synopsis">
+                {{ novel.synopsis.length > 100 ? (novel.synopsis | slice : 0 : 100) + '...' : novel.synopsis }}
+              </p>
+
+              <!-- Stats -->
+              <div class="novel-stats">
+                @if (novel.views) {
+                  <span class="stat">
+                    <i class="fa-solid fa-eye"></i> {{ novel.views }}
+                  </span>
+                }
+                @if (novel.likes) {
+                  <span class="stat">
+                    <i class="fa-solid fa-heart"></i> {{ novel.likes }}
+                  </span>
+                }
+                @if (novel.chapterCount) {
+                  <span class="stat">
+                    <i class="fa-solid fa-book-bookmark"></i> {{ novel.chapterCount }} caps
+                  </span>
+                }
+                @if (novel.rating && novel.rating > 0) {
+                  <span class="stat">
+                    <i class="fa-solid fa-star"></i> {{ novel.rating.toFixed(1) }}
+                  </span>
+                }
+              </div>
+
+              <!-- Genres -->
+              <div class="genres">
+                @for (genre of novel.genres.slice(0, 3); track genre) {
+                  <span class="genre-tag">{{ genre }}</span>
+                }
+              </div>
+
+              <!-- Actions -->
+              <div class="actions">
+                <button
+                  mat-icon-button
+                  class="action-btn edit"
+                  (click)="editNovel(novel.id)"
+                  title="Editar">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button 
+                  mat-icon-button 
+                  class="action-btn publish" 
+                  (click)="publishNovel(novel)"
+                  [title]="novel.status === 'published' ? 'Despublicar' : 'Publicar'">
+                  <i [class]="novel.status === 'published' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-upload'"></i>
+                </button>
+                <button 
+                  mat-icon-button 
+                  class="action-btn delete" 
+                  (click)="deleteNovel(novel)"
+                  title="Eliminar">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+</div>

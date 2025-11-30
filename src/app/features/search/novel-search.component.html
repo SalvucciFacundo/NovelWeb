@@ -1,0 +1,177 @@
+<div class="search-container container">
+  <!-- Search Header -->
+  <div class="search-header">
+    <h1>
+      <i class="fa-solid fa-magnifying-glass"></i>
+      Buscar <span class="neon-text">Novelas</span>
+    </h1>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar-wrapper">
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input 
+        type="text" 
+        [(ngModel)]="searchQuery"
+        (input)="onSearchInput()"
+        placeholder="Buscar por título, autor o palabra clave..."
+        class="search-input"
+      />
+      <button 
+        *ngIf="searchQuery" 
+        class="clear-btn"
+        (click)="searchQuery = ''; onSearchInput()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <button 
+      mat-stroked-button 
+      class="filters-toggle"
+      (click)="showFilters = !showFilters">
+      <i class="fa-solid fa-sliders"></i>
+      Filtros
+      <span *ngIf="hasActiveFilters" class="filter-badge">{{ selectedGenres.length + (selectedStatus !== 'all' ? 1 : 0) + (minRating > 0 ? 1 : 0) }}</span>
+    </button>
+  </div>
+
+  <!-- Filters Panel -->
+  <div class="filters-panel card" [class.show]="showFilters">
+    <div class="filters-header">
+      <h3>Filtros Avanzados</h3>
+      <button 
+        *ngIf="hasActiveFilters"
+        class="clear-filters-btn"
+        (click)="clearFilters()">
+        <i class="fa-solid fa-rotate-left"></i>
+        Limpiar
+      </button>
+    </div>
+
+    <div class="filters-grid">
+      <!-- Genres -->
+      <div class="filter-group">
+        <label>Géneros</label>
+        <div class="genre-chips">
+          <button 
+            *ngFor="let genre of genres"
+            class="genre-chip"
+            [class.selected]="selectedGenres.includes(genre)"
+            (click)="toggleGenre(genre)">
+            {{ genre }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="filter-group">
+        <label>Estado</label>
+        <div class="status-options">
+          <button 
+            *ngFor="let option of statusOptions"
+            class="status-btn"
+            [class.selected]="selectedStatus === option.value"
+            (click)="selectedStatus = option.value; performSearch()">
+            {{ option.label }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Rating -->
+      <div class="filter-group">
+        <label>Calificación Mínima: {{ minRating > 0 ? minRating : 'Todas' }}</label>
+        <div class="rating-slider">
+          <input 
+            type="range" 
+            min="0" 
+            max="5" 
+            step="0.5"
+            [(ngModel)]="minRating"
+            (change)="performSearch()"
+            class="slider"
+          />
+          <div class="rating-labels">
+            <span>0</span>
+            <span>2.5</span>
+            <span>5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sort -->
+      <div class="filter-group">
+        <label>Ordenar Por</label>
+        <select 
+          [(ngModel)]="selectedSort"
+          (change)="performSearch()"
+          class="sort-select">
+          <option *ngFor="let option of sortOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Info -->
+  <div class="results-info">
+    <p>
+      <strong>{{ filteredResults.length }}</strong> 
+      {{ filteredResults.length === 1 ? 'novela encontrada' : 'novelas encontradas' }}
+    </p>
+  </div>
+
+  <!-- Search Results -->
+  <div class="results-grid">
+    <div *ngFor="let novel of filteredResults" class="result-card card">
+      <div class="result-cover">
+        <div class="placeholder-cover">
+          <i class="fa-solid fa-book"></i>
+        </div>
+        <div class="status-badge" [class]="novel.status">
+          {{ novel.status === 'ongoing' ? 'En Curso' : novel.status === 'completed' ? 'Completada' : 'En Pausa' }}
+        </div>
+      </div>
+
+      <div class="result-content">
+        <h3>{{ novel.title }}</h3>
+        <p class="author">por {{ novel.author }}</p>
+        
+        <div class="rating">
+          <i class="fa-solid fa-star"></i>
+          {{ novel.rating }}
+        </div>
+
+        <p class="synopsis">{{ novel.synopsis }}</p>
+
+        <div class="genres">
+          <span *ngFor="let genre of novel.genres" class="genre-tag">
+            {{ genre }}
+          </span>
+        </div>
+
+        <div class="stats">
+          <span><i class="fa-solid fa-eye"></i> {{ novel.views | number }}</span>
+          <span><i class="fa-solid fa-book-open"></i> {{ novel.chapters }} caps</span>
+        </div>
+
+        <button mat-flat-button class="btn-primary" [routerLink]="['/reader/novel', novel.id]">
+          <i class="fa-solid fa-book-open"></i>
+          Leer Ahora
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="filteredResults.length === 0" class="empty-state">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <h3>No se encontraron resultados</h3>
+    <p>Intenta ajustar tus filtros o buscar con otros términos</p>
+    <button mat-stroked-button class="btn-outline" (click)="clearFilters(); searchQuery = ''; onSearchInput()">
+      <i class="fa-solid fa-rotate-left"></i>
+      Reiniciar Búsqueda
+    </button>
+  </div>
+</div>

@@ -1,0 +1,281 @@
+.wallet-container {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+
+    .neon-text {
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-family: var(--font-sans);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+
+  .balance-card {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 2.5rem;
+
+    .balance-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(255, 215, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #ffd700;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    }
+
+    &.pending .balance-icon {
+      background: rgba(255, 165, 0, 0.1);
+      color: #ffa500;
+      box-shadow: 0 0 20px rgba(255, 165, 0, 0.2);
+    }
+
+    .balance-content {
+      flex: 1;
+
+      .balance-label {
+        margin: 0 0 0.5rem 0;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-family: var(--font-sans);
+        text-transform: none;
+        letter-spacing: normal;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 2.5rem;
+        color: #ffd700;
+
+        .token-symbol {
+          font-size: 1.2rem;
+          color: var(--text-secondary);
+          margin-left: 0.5rem;
+        }
+      }
+    }
+
+    &.pending .balance-content h2 {
+      color: #ffa500;
+    }
+  }
+}
+
+.packages-section {
+  margin-bottom: 4rem;
+
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    border-left: 4px solid #ffd700;
+    padding-left: 1rem;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+
+  .package-card {
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+
+    &:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);
+    }
+
+    .package-header {
+      margin-bottom: 2rem;
+
+      i {
+        font-size: 3rem;
+        color: #ffd700;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin: 0 0 0.5rem 0;
+        color: var(--text-primary);
+      }
+
+      .bonus-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+        border: 1px solid #10b981;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin: 0;
+      }
+    }
+
+    .package-price {
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.25rem;
+
+      .currency {
+        font-size: 1.5rem;
+        color: var(--text-secondary);
+      }
+
+      .amount {
+        font-size: 3rem;
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: #ffd700;
+      }
+    }
+  }
+}
+
+.transactions-section {
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--neon-blue);
+    padding-left: 1rem;
+  }
+
+  .transactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .transaction-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+
+    .transaction-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+
+      &.purchase {
+        background: rgba(0, 243, 255, 0.1);
+        color: var(--neon-blue);
+      }
+
+      &.spend {
+        background: rgba(255, 0, 85, 0.1);
+        color: var(--neon-pink);
+      }
+
+      &.earn {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+
+      &.refund {
+        background: rgba(255, 165, 0, 0.1);
+        color: #ffa500;
+      }
+    }
+
+    .transaction-info {
+      flex: 1;
+
+      h3 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1.1rem;
+      }
+
+      p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-family: var(--font-sans);
+        text-transform: none;
+        letter-spacing: normal;
+      }
+    }
+
+    .transaction-amount {
+      text-align: right;
+
+      h3 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1.5rem;
+      }
+
+      p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-family: var(--font-sans);
+        text-transform: none;
+        letter-spacing: normal;
+      }
+
+      &.positive h3 {
+        color: #10b981;
+      }
+
+      &.negative h3 {
+        color: var(--neon-pink);
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .packages-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .transaction-item {
+    flex-wrap: wrap;
+
+    .transaction-amount {
+      width: 100%;
+      text-align: left !important;
+      margin-top: 0.5rem;
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<div class="report-dialog">
+  <div *ngIf="!submitted" class="report-form-container">
+    <div class="dialog-header">
+      <h2>
+        <i class="fa-solid fa-flag"></i>
+        Reportar Contenido
+      </h2>
+      <p class="subtitle">Ayúdanos a mantener la comunidad segura</p>
+    </div>
+
+    <form [formGroup]="reportForm" (ngSubmit)="onSubmit()">
+      <!-- Reason Selection -->
+      <div class="form-section">
+        <label class="section-label">Motivo del Reporte *</label>
+        <div class="reasons-grid">
+          <label 
+            *ngFor="let reason of reportReasons"
+            class="reason-option"
+            [class.selected]="reportForm.get('reason')?.value === reason.value">
+            <input type="radio" formControlName="reason" [value]="reason.value" />
+            <div class="reason-card">
+              <i class="fa-solid" [class]="reason.icon"></i>
+              <h4>{{ reason.label }}</h4>
+              <p>{{ reason.description }}</p>
+            </div>
+          </label>
+        </div>
+        <span class="error-message" *ngIf="reportForm.get('reason')?.invalid && reportForm.get('reason')?.touched">
+          Por favor selecciona un motivo
+        </span>
+      </div>
+
+      <!-- Description -->
+      <div class="form-section">
+        <label class="section-label" for="description">
+          Descripción Detallada *
+          <span class="char-count">{{ characterCount }}/500</span>
+        </label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="6"
+          placeholder="Describe el problema con el mayor detalle posible. Esto nos ayudará a tomar la acción apropiada."
+          [class.error]="reportForm.get('description')?.invalid && reportForm.get('description')?.touched"
+        ></textarea>
+        <span class="error-message" *ngIf="reportForm.get('description')?.hasError('required') && reportForm.get('description')?.touched">
+          La descripción es requerida
+        </span>
+        <span class="error-message" *ngIf="reportForm.get('description')?.hasError('minlength')">
+          Mínimo 20 caracteres ({{ reportForm.get('description')?.value?.length || 0 }}/20)
+        </span>
+      </div>
+
+      <!-- Info Box -->
+      <div class="info-box">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          <strong>Nota:</strong> Los reportes son revisados por nuestro equipo de moderación. 
+          Recibirás una notificación cuando se tome una acción.
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="dialog-actions">
+        <button type="button" mat-stroked-button class="btn-outline" (click)="onCancel()">
+          Cancelar
+        </button>
+        <button type="submit" mat-flat-button class="btn-danger" [disabled]="reportForm.invalid">
+          <i class="fa-solid fa-flag"></i>
+          Enviar Reporte
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Success State -->
+  <div *ngIf="submitted" class="success-state">
+    <div class="success-icon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <h2>¡Reporte Enviado!</h2>
+    <p>Gracias por ayudarnos a mantener la comunidad segura.</p>
+    <p class="detail">Nuestro equipo revisará tu reporte en las próximas 24-48 horas.</p>
+    <button mat-flat-button class="btn-primary" (click)="dialogRef.close({ success: true })">
+      Cerrar
+    </button>
+  </div>
+</div>

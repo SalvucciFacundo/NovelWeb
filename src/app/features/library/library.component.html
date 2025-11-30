@@ -1,0 +1,98 @@
+<div class="library-container container">
+  <div class="library-header">
+    <h1>Biblioteca <span class="neon-text">Universal</span></h1>
+    <p>Explora miles de historias creadas por la comunidad.</p>
+  </div>
+
+  <div class="search-section">
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input 
+        type="text" 
+        placeholder="Buscar por título, autor o sinopsis..." 
+        [value]="searchQuery()"
+        (input)="updateSearch($any($event.target).value)">
+    </div>
+
+    <div class="genre-filters">
+      @for (genre of genres; track genre) {
+        <button 
+          class="genre-chip" 
+          [class.active]="selectedGenre() === genre"
+          (click)="selectGenre(genre)">
+          {{ genre }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  @if (isLoading()) {
+    <div class="loading-state">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <p>Cargando novelas...</p>
+    </div>
+  }
+
+  <!-- Empty state -->
+  @if (!isLoading() && isEmpty()) {
+    <div class="empty-state">
+      <i class="fa-solid fa-book-open"></i>
+      <h3>No se encontraron novelas</h3>
+      <p>Intenta ajustar tus filtros de búsqueda o explora otros géneros.</p>
+      @if (selectedGenre() !== 'All') {
+        <button mat-stroked-button (click)="selectGenre('All')">
+          Ver todas las novelas
+        </button>
+      }
+    </div>
+  }
+
+  <!-- Novels grid -->
+  @if (!isLoading() && !isEmpty()) {
+    <div class="library-grid">
+      @for (novel of filteredNovels(); track novel.id) {
+        <div class="novel-card card" [routerLink]="['/reader', novel.id, 'chapter', '1']">
+          <div class="card-image">
+            @if (novel.coverUrl) {
+              <img [src]="novel.coverUrl" [alt]="novel.title" class="cover-img">
+            } @else {
+              <div class="placeholder-cover">
+                <i class="fa-solid fa-book"></i>
+              </div>
+            }
+            @if (novel.rating && novel.rating > 0) {
+              <div class="rating-badge">
+                <i class="fa-solid fa-star"></i> {{ novel.rating.toFixed(1) }}
+              </div>
+            }
+          </div>
+          <div class="card-content">
+            <h3>{{ novel.title }}</h3>
+            <p class="author">por {{ getNovelAuthor(novel) }}</p>
+            <p class="synopsis">{{ novel.synopsis }}</p>
+            <div class="meta">
+              <div class="genres">
+                @for (genre of novel.genres.slice(0, 2); track genre) {
+                  <span class="genre-tag">{{ genre }}</span>
+                }
+              </div>
+              <div class="stats">
+                @if (novel.views) {
+                  <span class="stat">
+                    <i class="fa-solid fa-eye"></i> {{ novel.views }}
+                  </span>
+                }
+                @if (novel.chapterCount) {
+                  <span class="stat">
+                    <i class="fa-solid fa-book-bookmark"></i> {{ novel.chapterCount }}
+                  </span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

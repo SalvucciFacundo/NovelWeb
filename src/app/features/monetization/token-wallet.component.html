@@ -1,0 +1,78 @@
+<div class="wallet-container container">
+  <div class="page-header">
+    <h1>Billetera de <span class="neon-text">Tokens</span></h1>
+    <p>Gestiona tus créditos y transacciones</p>
+  </div>
+
+  <!-- Balance Cards -->
+  <div class="balance-grid">
+    <div class="balance-card card">
+      <div class="balance-icon">
+        <i class="fa-solid fa-coins"></i>
+      </div>
+      <div class="balance-content">
+        <p class="balance-label">Saldo Disponible</p>
+        <h2>{{ wallet.balance }} <span class="token-symbol">Tokens</span></h2>
+      </div>
+    </div>
+
+    <div class="balance-card card pending">
+      <div class="balance-icon">
+        <i class="fa-solid fa-clock"></i>
+      </div>
+      <div class="balance-content">
+        <p class="balance-label">Pendiente de Cobro</p>
+        <h2>{{ wallet.pendingEarnings }} <span class="token-symbol">Tokens</span></h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Purchase Packages -->
+  <section class="packages-section">
+    <h2>Comprar Tokens</h2>
+    <div class="packages-grid">
+      <div *ngFor="let package of packages" class="package-card card">
+        <div class="package-header">
+          <i class="fa-solid fa-gem"></i>
+          <h3>{{ package.tokens + package.bonus }} Tokens</h3>
+          <p *ngIf="package.bonus > 0" class="bonus-badge">
+            +{{ package.bonus }} Bonus
+          </p>
+        </div>
+        <div class="package-price">
+          <span class="currency">$</span>
+          <span class="amount">{{ package.price }}</span>
+        </div>
+        <button mat-flat-button class="btn-primary">
+          <i class="fa-solid fa-shopping-cart"></i>
+          Comprar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transaction History -->
+  <section class="transactions-section">
+    <h2>Historial de Transacciones</h2>
+    <div class="transactions-list">
+      <div *ngFor="let transaction of transactions" class="transaction-item card">
+        <div class="transaction-icon" [class]="transaction.type">
+          <i [class]="
+            transaction.type === 'purchase' ? 'fa-solid fa-cart-plus' :
+            transaction.type === 'spend' ? 'fa-solid fa-book-open' :
+            transaction.type === 'earn' ? 'fa-solid fa-coins' :
+            'fa-solid fa-undo'
+          "></i>
+        </div>
+        <div class="transaction-info">
+          <h3>{{ transaction.description }}</h3>
+          <p>{{ transaction.date | date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+        <div class="transaction-amount" [class]="transaction.amount > 0 ? 'positive' : 'negative'">
+          <h3>{{ transaction.amount > 0 ? '+' : '' }}{{ transaction.amount }}</h3>
+          <p>Tokens</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

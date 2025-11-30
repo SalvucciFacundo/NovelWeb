@@ -1,0 +1,111 @@
+<div class="pricing-container container">
+  <div class="page-header">
+    <h1>Configuración de <span class="neon-text">Precios</span></h1>
+    <p>Define cómo monetizar tu novela</p>
+  </div>
+
+  <form [formGroup]="pricingForm" (ngSubmit)="onSubmit()">
+    <!-- Pricing Model Selection -->
+    <div class="pricing-models card">
+      <h2>Modelo de Monetización</h2>
+      
+      <div class="model-options">
+        <label class="model-option" [class.selected]="pricingForm.get('pricingModel')?.value === 'free'">
+          <input type="radio" formControlName="pricingModel" value="free" />
+          <div class="model-card">
+            <i class="fa-solid fa-gift"></i>
+            <h3>Gratis</h3>
+            <p>Todos los capítulos son gratuitos</p>
+          </div>
+        </label>
+
+        <label class="model-option" [class.selected]="pricingForm.get('pricingModel')?.value === 'chapter'">
+          <input type="radio" formControlName="pricingModel" value="chapter" />
+          <div class="model-card">
+            <i class="fa-solid fa-coins"></i>
+            <h3>Por Capítulo</h3>
+            <p>Los lectores pagan por cada capítulo</p>
+          </div>
+        </label>
+
+        <label class="model-option" [class.selected]="pricingForm.get('pricingModel')?.value === 'subscription'">
+          <input type="radio" formControlName="pricingModel" value="subscription" />
+          <div class="model-card">
+            <i class="fa-solid fa-crown"></i>
+            <h3>Suscripción</h3>
+            <p>Acceso mediante suscripción mensual</p>
+          </div>
+        </label>
+
+        <label class="model-option" [class.selected]="pricingForm.get('pricingModel')?.value === 'hybrid'">
+          <input type="radio" formControlName="pricingModel" value="hybrid" />
+          <div class="model-card">
+            <i class="fa-solid fa-layer-group"></i>
+            <h3>Híbrido</h3>
+            <p>Combina capítulos pagos y suscripciones</p>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Chapter Pricing -->
+    <div *ngIf="isPaidModel" class="chapter-pricing card">
+      <h2>Precio por Capítulo</h2>
+      <div class="price-input-group">
+        <span class="currency">$</span>
+        <input 
+          type="number" 
+          formControlName="chapterPrice" 
+          step="0.01" 
+          min="0.50"
+          placeholder="0.99"
+        />
+        <span class="hint">USD por capítulo</span>
+      </div>
+      <p class="pricing-note">
+        <i class="fa-solid fa-info-circle"></i>
+        Precio recomendado: $0.99 - $2.99 por capítulo
+      </p>
+    </div>
+
+    <!-- Subscription Tiers -->
+    <div *ngIf="pricingForm.get('pricingModel')?.value === 'subscription' || pricingForm.get('pricingModel')?.value === 'hybrid'" class="subscription-section">
+      <h2>Niveles de Suscripción</h2>
+      
+      <div class="tiers-grid">
+        <div *ngFor="let tier of subscriptionTiers" class="tier-card card" [class]="tier.color">
+          <div class="tier-header">
+            <i [class]="tier.id === 'basic' ? 'fa-solid fa-star' : tier.id === 'premium' ? 'fa-solid fa-gem' : 'fa-solid fa-crown'"></i>
+            <h3>{{ tier.name }}</h3>
+          </div>
+          <div class="tier-price">
+            <span class="currency">$</span>
+            <span class="amount">{{ tier.price }}</span>
+            <span class="period">/mes</span>
+          </div>
+          <ul class="tier-benefits">
+            <li *ngFor="let benefit of tier.benefits">
+              <i class="fa-solid fa-check"></i>
+              {{ benefit }}
+            </li>
+          </ul>
+          <button type="button" mat-stroked-button class="btn-outline">
+            <i class="fa-solid fa-pen"></i>
+            Personalizar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="button" mat-stroked-button class="btn-outline" routerLink="/monetization">
+        Cancelar
+      </button>
+      <button type="submit" mat-flat-button class="btn-primary" [disabled]="pricingForm.invalid">
+        <i class="fa-solid fa-floppy-disk"></i>
+        Guardar Configuración
+      </button>
+    </div>
+  </form>
+</div>

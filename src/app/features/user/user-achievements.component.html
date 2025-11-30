@@ -1,0 +1,170 @@
+<div class="achievements-container container">
+  <!-- Header with Stats -->
+  <div class="achievements-header">
+    <div class="header-content">
+      <h1>
+        <i class="fa-solid fa-trophy"></i>
+        Logros <span class="neon-text">Desbloqueados</span>
+      </h1>
+      <p class="subtitle">{{ userStats.unlockedAchievements }} de {{ userStats.totalAchievements }} logros completados</p>
+    </div>
+
+    <div class="level-card card">
+      <div class="level-info">
+        <div class="level-badge">
+          <i class="fa-solid fa-star"></i>
+          <span>Nivel {{ userStats.level }}</span>
+        </div>
+        <p class="points">{{ userStats.totalPoints }} / {{ userStats.nextLevelPoints }} XP</p>
+      </div>
+      <mat-progress-bar 
+        mode="determinate" 
+        [value]="progressPercentage"
+        class="level-progress">
+      </mat-progress-bar>
+    </div>
+  </div>
+
+  <!-- Achievements Tabs -->
+  <mat-tab-group class="achievements-tabs">
+    <!-- All Achievements -->
+    <mat-tab label="Todos">
+      <div class="tab-content">
+        <div class="achievements-grid">
+          <div 
+            *ngFor="let achievement of achievements" 
+            class="achievement-card card"
+            [class.unlocked]="achievement.unlocked"
+            [class]="achievement.rarity">
+            
+            <div class="achievement-icon" [style.color]="getRarityColor(achievement.rarity)">
+              <i class="fa-solid" [class]="achievement.icon"></i>
+              <div *ngIf="achievement.unlocked" class="unlock-badge">
+                <i class="fa-solid fa-check"></i>
+              </div>
+            </div>
+
+            <div class="achievement-content">
+              <div class="achievement-header">
+                <h3>{{ achievement.name }}</h3>
+                <span class="rarity-badge" [style.background-color]="getRarityColor(achievement.rarity)">
+                  {{ getRarityLabel(achievement.rarity) }}
+                </span>
+              </div>
+              
+              <p class="description">{{ achievement.description }}</p>
+
+              <div class="achievement-footer">
+                <div class="points">
+                  <i class="fa-solid fa-star"></i>
+                  {{ achievement.points }} XP
+                </div>
+
+                <div *ngIf="!achievement.unlocked" class="progress-info">
+                  <span>{{ achievement.progress }} / {{ achievement.maxProgress }}</span>
+                  <div class="mini-progress">
+                    <div 
+                      class="mini-progress-fill" 
+                      [style.width.%]="(achievement.progress / achievement.maxProgress) * 100">
+                    </div>
+                  </div>
+                </div>
+
+                <div *ngIf="achievement.unlocked" class="unlock-date">
+                  <i class="fa-solid fa-calendar"></i>
+                  {{ achievement.unlockedAt | date:'dd/MM/yyyy' }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Unlocked -->
+    <mat-tab label="Desbloqueados">
+      <div class="tab-content">
+        <div class="achievements-grid">
+          <div 
+            *ngFor="let achievement of unlockedAchievements" 
+            class="achievement-card card unlocked"
+            [class]="achievement.rarity">
+            
+            <div class="achievement-icon" [style.color]="getRarityColor(achievement.rarity)">
+              <i class="fa-solid" [class]="achievement.icon"></i>
+              <div class="unlock-badge">
+                <i class="fa-solid fa-check"></i>
+              </div>
+            </div>
+
+            <div class="achievement-content">
+              <div class="achievement-header">
+                <h3>{{ achievement.name }}</h3>
+                <span class="rarity-badge" [style.background-color]="getRarityColor(achievement.rarity)">
+                  {{ getRarityLabel(achievement.rarity) }}
+                </span>
+              </div>
+              
+              <p class="description">{{ achievement.description }}</p>
+
+              <div class="achievement-footer">
+                <div class="points">
+                  <i class="fa-solid fa-star"></i>
+                  {{ achievement.points }} XP
+                </div>
+                <div class="unlock-date">
+                  <i class="fa-solid fa-calendar"></i>
+                  {{ achievement.unlockedAt | date:'dd/MM/yyyy' }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Locked -->
+    <mat-tab label="Bloqueados">
+      <div class="tab-content">
+        <div class="achievements-grid">
+          <div 
+            *ngFor="let achievement of lockedAchievements" 
+            class="achievement-card card"
+            [class]="achievement.rarity">
+            
+            <div class="achievement-icon locked" [style.color]="getRarityColor(achievement.rarity)">
+              <i class="fa-solid" [class]="achievement.icon"></i>
+            </div>
+
+            <div class="achievement-content">
+              <div class="achievement-header">
+                <h3>{{ achievement.name }}</h3>
+                <span class="rarity-badge" [style.background-color]="getRarityColor(achievement.rarity)">
+                  {{ getRarityLabel(achievement.rarity) }}
+                </span>
+              </div>
+              
+              <p class="description">{{ achievement.description }}</p>
+
+              <div class="achievement-footer">
+                <div class="points">
+                  <i class="fa-solid fa-star"></i>
+                  {{ achievement.points }} XP
+                </div>
+                <div class="progress-info">
+                  <span>{{ achievement.progress }} / {{ achievement.maxProgress }}</span>
+                  <div class="mini-progress">
+                    <div 
+                      class="mini-progress-fill" 
+                      [style.width.%]="(achievement.progress / achievement.maxProgress) * 100">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

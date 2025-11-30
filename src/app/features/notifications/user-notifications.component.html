@@ -1,0 +1,48 @@
+<div class="notifications-container container">
+  <div class="notifications-header">
+    <h1>
+      <i class="fa-solid fa-bell"></i>
+      Notificaciones
+      <span *ngIf="unreadCount > 0" class="unread-badge">{{ unreadCount }}</span>
+    </h1>
+    <button mat-stroked-button class="btn-outline" (click)="markAllAsRead()" *ngIf="unreadCount > 0">
+      <i class="fa-solid fa-check-double"></i>
+      Marcar todas como leídas
+    </button>
+  </div>
+
+  <div class="notifications-list">
+    <div 
+      *ngFor="let notification of notifications" 
+      class="notification-item card"
+      [class.unread]="!notification.read"
+      [routerLink]="notification.actionUrl"
+      (click)="markAsRead(notification)">
+      
+      <div class="notification-icon" [class]="notification.type">
+        <i class="fa-solid" [class]="notification.icon"></i>
+      </div>
+
+      <div class="notification-content">
+        <h3>{{ notification.title }}</h3>
+        <p>{{ notification.message }}</p>
+        <span class="timestamp">
+          <i class="fa-solid fa-clock"></i>
+          {{ notification.timestamp | date:'dd/MM/yyyy HH:mm' }}
+        </span>
+      </div>
+
+      <button 
+        class="delete-btn" 
+        (click)="deleteNotification(notification.id); $event.stopPropagation()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div *ngIf="notifications.length === 0" class="empty-state">
+      <i class="fa-solid fa-bell-slash"></i>
+      <h3>No tienes notificaciones</h3>
+      <p>Cuando tengas actividad nueva, aparecerá aquí</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="comments-container">
+  <!-- Reactions Bar -->
+  <div class="reactions-bar">
+    <h3>Reacciones</h3>
+    <div class="reactions-list">
+      <button 
+        *ngFor="let reaction of reactions" 
+        class="reaction-btn"
+        [class.active]="reaction.userReacted"
+        (click)="toggleReaction(reaction)">
+        <i class="fa-solid" [class]="reaction.icon"></i>
+        <span>{{ reaction.count }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Comments Section -->
+  <div class="comments-section">
+    <h3>Comentarios ({{ comments.length }})</h3>
+
+    <!-- New Comment -->
+    <div class="new-comment card">
+      <div class="avatar-placeholder">
+        <i class="fa-solid fa-user-astronaut"></i>
+      </div>
+      <div class="comment-input-wrapper">
+        <textarea 
+          [(ngModel)]="newComment"
+          placeholder="Comparte tu opinión sobre este capítulo..."
+          rows="3"
+        ></textarea>
+        <button mat-flat-button class="btn-primary" (click)="postComment()" [disabled]="!newComment.trim()">
+          <i class="fa-solid fa-paper-plane"></i>
+          Comentar
+        </button>
+      </div>
+    </div>
+
+    <!-- Comments List -->
+    <div class="comments-list">
+      <div *ngFor="let comment of comments" class="comment-item card">
+        <div class="comment-header">
+          <div class="avatar-placeholder">
+            <i class="fa-solid fa-user-astronaut"></i>
+          </div>
+          <div class="comment-meta">
+            <h4>{{ comment.userName }}</h4>
+            <p class="timestamp">{{ comment.createdAt | date:'dd/MM/yyyy HH:mm' }}</p>
+          </div>
+        </div>
+        
+        <div class="comment-content">
+          <p>{{ comment.content }}</p>
+        </div>
+
+        <div class="comment-actions">
+          <button class="action-btn" (click)="likeComment(comment)">
+            <i class="fa-solid fa-thumbs-up"></i>
+            {{ comment.likes }}
+          </button>
+          <button class="action-btn">
+            <i class="fa-solid fa-reply"></i>
+            Responder
+          </button>
+        </div>
+
+        <!-- Replies -->
+        <div *ngIf="comment.replies && comment.replies.length > 0" class="replies">
+          <div *ngFor="let reply of comment.replies" class="reply-item">
+            <div class="avatar-placeholder small">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="reply-content">
+              <h5>{{ reply.userName }}</h5>
+              <p>{{ reply.content }}</p>
+              <div class="reply-actions">
+                <span class="timestamp">{{ reply.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+                <button class="action-btn small">
+                  <i class="fa-solid fa-thumbs-up"></i>
+                  {{ reply.likes }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,237 @@
+<div class="editor-container" [class.dark-mode]="config().darkMode">
+  <div class="editor-toolbar">
+    <div class="toolbar-left">
+      <button mat-icon-button routerLink="/dashboard" matTooltip="Volver al Dashboard">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h2 class="novel-title">{{ novel()?.title || 'Nueva Novela' }}</h2>
+    </div>
+    
+    <div class="toolbar-right">
+      <button 
+        mat-icon-button 
+        (click)="saveChapter()" 
+        matTooltip="Guardar (Ctrl+S)" 
+        class="save-btn"
+        [disabled]="isSaving()">
+        @if (isSaving()) {
+          <i class="fa-solid fa-spinner fa-spin"></i>
+        } @else {
+          <i class="fa-solid fa-floppy-disk"></i>
+        }
+      </button>
+      
+      <button mat-icon-button [matMenuTriggerFor]="exportMenu" matTooltip="Exportar">
+        <i class="fa-solid fa-download"></i>
+      </button>
+      <mat-menu #exportMenu="matMenu">
+        <button mat-menu-item (click)="exportChapter('md')">
+          <i class="fa-solid fa-file-code"></i>
+          <span>Exportar como .md</span>
+        </button>
+        <button mat-menu-item (click)="exportChapter('txt')">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Exportar como .txt</span>
+        </button>
+      </mat-menu>
+      
+      <button mat-icon-button [matMenuTriggerFor]="settingsMenu" matTooltip="Configuración">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+      <mat-menu #settingsMenu="matMenu">
+        <button mat-menu-item (click)="toggleDarkMode()">
+          <i [class]="config().darkMode ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
+          <span>{{ config().darkMode ? 'Modo Claro' : 'Modo Oscuro' }}</span>
+        </button>
+        <button mat-menu-item (click)="runSpellCheck()">
+          <i class="fa-solid fa-spell-check"></i>
+          <span>Revisar Ortografía</span>
+        </button>
+        <button mat-menu-item (click)="toggleSpellCheck()">
+          <i class="fa-solid fa-check-circle"></i>
+          <span>Auto-corrección: {{ config().spellCheck ? 'ON' : 'OFF' }}</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+
+  <div class="editor-main">
+    <!-- Character Panel -->
+    <aside class="character-panel">
+      <div class="panel-header">
+        <h3>Personajes</h3>
+        <button 
+          mat-icon-button 
+          (click)="showCharacterForm.set(!showCharacterForm())"
+          matTooltip="Agregar personaje">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+      
+      <!-- Add Character Form -->
+      @if (showCharacterForm()) {
+        <div class="character-form">
+          <input 
+            type="text" 
+            placeholder="Nombre del personaje"
+            [value]="newCharName()"
+            (input)="newCharName.set($any($event.target).value)"
+            (keyup.enter)="addCharacter()"
+            class="char-input">
+          <button mat-stroked-button (click)="addCharacter()" class="add-btn">
+            <i class="fa-solid fa-check"></i>
+            Agregar
+          </button>
+        </div>
+      }
+      
+      <!-- Character List -->
+      <div class="character-list">
+        @for (char of characters(); track char.id) {
+          @if (editingCharId() === char.id) {
+            <div class="character-item editing">
+              <input 
+                type="text" 
+                class="char-edit-input"
+                [value]="editingCharName()"
+                (input)="editingCharName.set($any($event.target).value)"
+                (keyup.enter)="saveCharacterEdit(char)"
+                (blur)="saveCharacterEdit(char)"
+                autofocus>
+            </div>
+          } @else {
+            <div class="character-item" (click)="insertCharacterName(char)">
+              <span class="char-name">{{ char.name }}</span>
+              <button 
+                mat-icon-button 
+                [matMenuTriggerFor]="charMenu"
+                class="char-menu-btn"
+                (click)="$event.stopPropagation()">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </button>
+              <mat-menu #charMenu="matMenu">
+                <button mat-menu-item (click)="startEditCharacter(char)">
+                  <i class="fa-solid fa-pen"></i>
+                  <span>Editar</span>
+                </button>
+                <button mat-menu-item (click)="deleteCharacter(char)">
+                  <i class="fa-solid fa-trash"></i>
+                  <span>Eliminar</span>
+                </button>
+              </mat-menu>
+            </div>
+          }
+        } @empty {
+          <p class="empty-message">No hay personajes aún</p>
+        }
+      </div>
+    </aside>
+
+    <!-- Text Editor -->
+    <div class="editor-content">
+      <!-- Editor Controls -->
+      <div class="editor-controls">
+        <div class="control-group">
+          <button 
+            mat-icon-button 
+            (click)="insertSymbol('[', ']')" 
+            matTooltip="Diálogo [ ] (Ctrl+D)">
+            <i class="fa-solid fa-comments"></i>
+          </button>
+          <button 
+            mat-icon-button 
+            (click)="insertSymbol('(', ')')" 
+            matTooltip="Pensamiento ( ) (Ctrl+T)">
+            <i class="fa-solid fa-brain"></i>
+          </button>
+          <button 
+            mat-icon-button 
+            (click)="insertSymbol('*', '*')" 
+            matTooltip="Acción * * (Ctrl+Shift+A)">
+            <i class="fa-solid fa-person-running"></i>
+          </button>
+          <button 
+            mat-icon-button 
+            (click)="formatAsTitle()" 
+            matTooltip="Título (aumenta tamaño y negrita)">
+            <i class="fa-solid fa-heading"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Textarea -->
+      <textarea 
+        #editorInput
+        class="text-area"
+        [value]="content()"
+        (input)="content.set($any($event.target).value)"
+        placeholder="Comienza a escribir tu historia aquí...
+
+Usa [ ] para diálogos
+Usa ( ) para pensamientos
+Usa * * para acciones
+
+Ejemplo:
+[¡Hola!] dijo Rimuru.
+(Me pregunto qué habrá para cenar...) pensó.
+*Caminó hacia la aldea.*"
+        [spellcheck]="config().spellCheck"></textarea>
+
+      <!-- Author Notes -->
+      <details class="author-notes">
+        <summary>Notas del Autor (privadas, no se exportan)</summary>
+        <textarea 
+          class="notes-area"
+          [value]="authorNotes()"
+          (input)="authorNotes.set($any($event.target).value)"
+          placeholder="Notas privadas sobre este capítulo..."
+          rows="3"></textarea>
+      </details>
+
+      <!-- Editor Stats -->
+      <div class="editor-stats">
+        <span><i class="fa-solid fa-font"></i> Palabras: {{ wordCount() }}</span>
+        <span><i class="fa-solid fa-text-width"></i> Caracteres: {{ charCount() }}</span>
+        <span><i class="fa-solid fa-paragraph"></i> Párrafos: {{ paragraphCount() }}</span>
+        @if (charactersUsed().length > 0) {
+          <span>
+            <i class="fa-solid fa-users"></i> 
+            Personajes: {{ charactersUsed().join(', ') }}
+          </span>
+        }
+        @if (lastSaved()) {
+          <span class="last-saved">
+            <i class="fa-solid fa-clock"></i> 
+            Guardado: {{ lastSaved()!.toLocaleTimeString() }}
+          </span>
+        }
+      </div>
+      
+      <!-- Spell Check Results -->
+      @if (spellErrors().length > 0) {
+        <div class="spell-errors">
+          <h4>Posibles errores ortográficos:</h4>
+          @for (error of spellErrors(); track error.word) {
+            <div class="error-item">
+              <strong>{{ error.word }}</strong>
+              <span class="suggestions">
+                Sugerencias: {{ error.suggestions.join(', ') }}
+              </span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  
+  <!-- Keyboard Shortcuts Help -->
+  <div class="shortcuts-hint">
+    <small>
+      <strong>Atajos:</strong> 
+      Ctrl+S (Guardar) | 
+      Ctrl+D (Diálogo) | 
+      Ctrl+T (Pensamiento) | 
+      Ctrl+Shift+A (Acción)
+    </small>
+  </div>
+</div>

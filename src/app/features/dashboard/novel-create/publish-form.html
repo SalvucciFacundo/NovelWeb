@@ -1,0 +1,107 @@
+<div class="publish-container container">
+  <div class="publish-header">
+    <h1>Publish Your Novel</h1>
+    <p class="subtitle">Share your story with the world</p>
+  </div>
+
+  <form [formGroup]="publishForm" (ngSubmit)="onSubmit()" class="publish-form">
+    <div class="form-layout">
+      <!-- Left Column: Cover Upload -->
+      <div class="cover-section card">
+        <h3>Cover Image</h3>
+        <div class="cover-upload">
+          <div class="cover-preview" [class.has-image]="coverPreview">
+            <img *ngIf="coverPreview" [src]="coverPreview" alt="Cover preview">
+            <div *ngIf="!coverPreview" class="placeholder">
+              <i class="fa-solid fa-image"></i>
+              <p>Upload Cover</p>
+            </div>
+          </div>
+          <input 
+            type="file" 
+            #fileInput 
+            (change)="onFileSelected($event)" 
+            accept="image/*"
+            style="display: none;">
+          <button 
+            type="button" 
+            mat-stroked-button 
+            (click)="fileInput.click()"
+            class="upload-btn">
+            <i class="fa-solid fa-upload"></i>
+            Choose Image
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Form Fields -->
+      <div class="form-fields">
+        <mat-card class="field-card">
+          <mat-card-content>
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Novel Title</mat-label>
+              <input matInput formControlName="title" placeholder="Enter your novel title">
+              <mat-error *ngIf="publishForm.get('title')?.hasError('required')">
+                Title is required
+              </mat-error>
+              <mat-error *ngIf="publishForm.get('title')?.hasError('minlength')">
+                Title must be at least 3 characters
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Synopsis</mat-label>
+              <textarea 
+                matInput 
+                formControlName="synopsis" 
+                rows="6"
+                placeholder="Write a compelling synopsis..."></textarea>
+              <mat-error *ngIf="publishForm.get('synopsis')?.hasError('required')">
+                Synopsis is required
+              </mat-error>
+              <mat-error *ngIf="publishForm.get('synopsis')?.hasError('minlength')">
+                Synopsis must be at least 20 characters
+              </mat-error>
+            </mat-form-field>
+
+            <div class="genres-section">
+              <label>Genres (up to 5)</label>
+              <mat-chip-set>
+                <mat-chip 
+                  *ngFor="let genre of genres"
+                  (removed)="removeGenre(genre)">
+                  {{ genre }}
+                  <button matChipRemove>
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </mat-chip>
+              </mat-chip-set>
+              <mat-form-field appearance="outline" class="full-width genre-input">
+                <mat-label>Add Genre</mat-label>
+                <input 
+                  matInput
+                  placeholder="Type and press Enter"
+                  (keydown)="addGenre($event)"
+                  [disabled]="genres.length >= 5">
+              </mat-form-field>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <div class="form-actions">
+          <button type="button" mat-stroked-button routerLink="/dashboard">
+            Cancel
+          </button>
+          <button 
+            type="submit" 
+            mat-flat-button 
+            color="primary"
+            [disabled]="!publishForm.valid || genres.length === 0">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            Publish Novel
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,89 @@
+.history-container {
+  padding: 3rem 0 4rem;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    i {
+      color: var(--neon-blue);
+    }
+  }
+}
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.reading-card {
+  padding: 0;
+  overflow: hidden;
+
+  .card-cover {
+    height: 350px;
+    background: var(--deep-space);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .placeholder-cover {
+      font-size: 4rem;
+      color: var(--text-muted);
+      opacity: 0.3;
+    }
+
+    .progress-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+        transition: width 0.3s;
+      }
+    }
+  }
+
+  .card-content {
+    padding: 1.5rem;
+
+    h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.2rem;
+    }
+
+    .chapter-info {
+      margin: 0 0 0.5rem 0;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .last-read {
+      margin: 0 0 1rem 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    button {
+      width: 100%;
+    }
+  }
+}

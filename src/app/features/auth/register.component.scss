@@ -1,0 +1,101 @@
+@use 'auth-shared';
+
+// Extend base auth styles and add register-specific styles
+
+.auth-card {
+  max-width: 550px;
+}
+
+.role-selector {
+  .role-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .role-option {
+    cursor: pointer;
+    position: relative;
+
+    input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .role-card {
+      padding: 1.5rem;
+      background: rgba(5, 5, 7, 0.6);
+      border: 2px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+
+      i {
+        font-size: 2.5rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.75rem;
+        display: block;
+        transition: all 0.3s;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        margin: 0 0 0.5rem 0;
+        color: var(--text-primary);
+        font-family: var(--font-display);
+        letter-spacing: 1px;
+      }
+
+      p {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin: 0;
+        font-family: var(--font-sans);
+        text-transform: none;
+        letter-spacing: normal;
+      }
+
+      &:hover {
+        border-color: var(--neon-blue);
+        background: rgba(0, 243, 255, 0.05);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 20px rgba(0, 243, 255, 0.1);
+
+        i {
+          color: var(--neon-blue);
+          transform: scale(1.1);
+        }
+      }
+    }
+
+    &.selected .role-card {
+      border-color: var(--neon-blue);
+      background: rgba(0, 243, 255, 0.1);
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+
+      i {
+        color: var(--neon-blue);
+        animation: bounce 0.6s;
+      }
+
+      h3 {
+        color: var(--neon-blue);
+      }
+    }
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .role-selector .role-options {
+    grid-template-columns: 1fr;
+  }
+}

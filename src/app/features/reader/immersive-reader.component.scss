@@ -1,0 +1,330 @@
+.immersive-reader {
+  min-height: 100vh;
+  position: relative;
+  transition: all 0.3s;
+
+  // Dark theme (default)
+  &.dark {
+    background: var(--space-black);
+    color: var(--text-primary);
+
+    .reader-topbar {
+      background: rgba(11, 13, 23, 0.95);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .chapter-text {
+      color: #e5e7eb;
+    }
+  }
+
+  // Light theme
+  &.light {
+    background: #ffffff;
+    color: #1f2937;
+
+    .reader-topbar {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid #e5e7eb;
+      color: #1f2937;
+    }
+
+    .chapter-info,
+    .chapter-title,
+    .chapter-meta,
+    .chapter-text {
+      color: #1f2937;
+    }
+
+    .settings-panel {
+      background: #ffffff;
+      color: #1f2937;
+    }
+  }
+
+  // Sepia theme
+  &.sepia {
+    background: #f4ecd8;
+    color: #5c4a2f;
+
+    .reader-topbar {
+      background: rgba(244, 236, 216, 0.95);
+      border-bottom: 1px solid #d4c4a8;
+      color: #5c4a2f;
+    }
+
+    .chapter-info,
+    .chapter-title,
+    .chapter-meta,
+    .chapter-text {
+      color: #5c4a2f;
+    }
+
+    .settings-panel {
+      background: #f4ecd8;
+      color: #5c4a2f;
+    }
+  }
+}
+
+.reader-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  backdrop-filter: blur(10px);
+
+  .back-btn {
+    color: var(--neon-blue);
+  }
+
+  .chapter-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+
+    .novel-title {
+      font-weight: 600;
+    }
+
+    .separator {
+      opacity: 0.5;
+    }
+
+    .chapter-number {
+      opacity: 0.7;
+    }
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 768px) {
+    padding: 0.75rem 1rem;
+
+    .chapter-info {
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+
+      .separator {
+        display: none;
+      }
+    }
+  }
+}
+
+.settings-panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100vh;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-left: 1px solid var(--glass-border);
+  padding: 2rem;
+  overflow-y: auto;
+  transition: right 0.3s;
+  z-index: 200;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+
+  &.show {
+    right: 0;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    right: -100%;
+  }
+
+  .settings-content {
+    h3 {
+      font-size: 1.5rem;
+      margin: 0 0 2rem 0;
+      color: var(--neon-blue);
+    }
+
+    .setting-group {
+      margin-bottom: 2rem;
+
+      label {
+        display: block;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+        font-family: var(--font-sans);
+        text-transform: none;
+        letter-spacing: normal;
+      }
+
+      .slider {
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.1);
+        outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+
+        &::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          appearance: none;
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          background: var(--neon-blue);
+          cursor: pointer;
+          box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        &::-moz-range-thumb {
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          background: var(--neon-blue);
+          cursor: pointer;
+          border: none;
+          box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+      }
+
+      .select-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        outline: none;
+        cursor: pointer;
+
+        &:focus {
+          border-color: var(--neon-blue);
+        }
+
+        option {
+          background: var(--deep-space);
+        }
+      }
+
+      .theme-options {
+        display: flex;
+        gap: 0.75rem;
+
+        .theme-btn {
+          flex: 1;
+          padding: 0.75rem;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid var(--glass-border);
+          border-radius: var(--radius-md);
+          color: var(--text-secondary);
+          cursor: pointer;
+          transition: all 0.2s;
+          font-family: var(--font-sans);
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.1);
+          }
+
+          &.active {
+            background: rgba(0, 243, 255, 0.2);
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+          }
+        }
+      }
+    }
+
+    button {
+      width: 100%;
+      margin-top: 1rem;
+    }
+  }
+}
+
+.reader-content {
+  margin: 0 auto;
+  padding: 3rem 2rem;
+
+  @media (max-width: 768px) {
+    padding: 2rem 1rem;
+  }
+
+  .chapter-header {
+    margin-bottom: 3rem;
+    text-align: center;
+
+    .chapter-title {
+      font-size: 2.5rem;
+      margin: 0 0 1rem 0;
+      line-height: 1.2;
+
+      @media (max-width: 768px) {
+        font-size: 2rem;
+      }
+    }
+
+    .chapter-meta {
+      margin: 0;
+      opacity: 0.7;
+      font-family: var(--font-sans);
+      text-transform: none;
+      letter-spacing: normal;
+
+      .separator {
+        margin: 0 0.5rem;
+      }
+    }
+  }
+
+  .chapter-text {
+    margin-bottom: 4rem;
+
+    ::ng-deep p {
+      margin: 0 0 1.5em 0;
+      text-indent: 2em;
+
+      &:first-child {
+        text-indent: 0;
+      }
+    }
+
+    ::ng-deep p:first-letter {
+      font-size: 1.5em;
+      font-weight: 600;
+    }
+  }
+
+  .chapter-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--glass-border);
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+
+      &:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

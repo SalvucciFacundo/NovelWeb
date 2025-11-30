@@ -1,0 +1,99 @@
+@if (user(); as user) {
+  <div class="profile-container">
+    <div class="profile-header">
+      <div class="profile-cover"></div>
+      <div class="profile-info container">
+        <div class="avatar-section">
+          <div class="avatar-wrapper">
+            @if (user.photoURL) {
+              <img [src]="user.photoURL" [alt]="user.displayName" class="avatar-img">
+            }
+            @if (!user.photoURL) {
+              <div class="avatar-placeholder">
+                <i class="fa-solid fa-user-astronaut"></i>
+              </div>
+            }
+            @if (isEditMode()) {
+              <button class="edit-avatar-btn" (click)="triggerFileInput()">
+                <i class="fa-solid fa-camera"></i>
+              </button>
+            }
+          </div>
+          <div class="user-identity">
+            <h1>{{ userData()?.displayName || user.displayName || 'Usuario' }}</h1>
+            <div class="user-badges">
+              <span class="badge role-badge" [class.author]="userData()?.role === 'author'">
+                <i [class]="userData()?.role === 'author' ? 'fa-solid fa-pen-nib' : 'fa-solid fa-book-open'"></i>
+                {{ userData()?.role === 'author' ? 'Autor' : 'Lector' }}
+              </span>
+              <span class="badge date-badge">
+                <i class="fa-regular fa-calendar"></i>
+                Miembro desde {{ (userData()?.createdAt?.seconds * 1000 | date:'MMM yyyy') || 'Hoy' }}
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="profile-actions">
+          @if (!isEditMode()) {
+            <button mat-stroked-button class="btn-edit" (click)="toggleEditMode()">
+              <i class="fa-solid fa-pen-to-square"></i>
+              Editar Perfil
+            </button>
+          }
+          @if (isEditMode()) {
+            <div class="edit-actions">
+              <button mat-button color="warn" (click)="toggleEditMode()">Cancelar</button>
+              <button mat-flat-button color="primary" (click)="saveProfile()" [disabled]="profileForm.invalid">
+                Guardar Cambios
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-content container">
+      <div class="main-column">
+        <section class="bio-section glass-card">
+          <h2><i class="fa-solid fa-user-tag"></i> Biografía</h2>
+          @if (!isEditMode()) {
+            <div>
+              <p class="bio-text">{{ userData()?.bio || 'Sin biografía aún.' }}</p>
+            </div>
+          }
+          @if (isEditMode()) {
+            <form [formGroup]="profileForm" class="edit-form">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Nombre de Usuario</mat-label>
+                <input matInput formControlName="displayName">
+                <mat-icon matSuffix>badge</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Biografía</mat-label>
+                <textarea matInput formControlName="bio" rows="4" placeholder="Cuéntanos sobre ti..."></textarea>
+                <mat-hint align="end">{{profileForm.get('bio')?.value?.length || 0}}/200</mat-hint>
+              </mat-form-field>
+            </form>
+          }
+        </section>
+      </div>
+      
+      <div class="stats-column">
+        <!-- Stats placeholders for now -->
+        <div class="stats-card glass-card">
+          <h3>Estadísticas</h3>
+          <div class="stat-item">
+            <span class="label">Novelas Leídas</span>
+            <span class="value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="label">Seguidores</span>
+            <span class="value">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

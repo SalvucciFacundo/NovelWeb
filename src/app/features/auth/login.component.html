@@ -1,0 +1,81 @@
+<div class="auth-container">
+  <div class="auth-background"></div>
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <i class="fa-solid fa-rocket header-icon"></i>
+      <h1>Iniciar <span class="neon-text">Sesión</span></h1>
+      <p class="subtitle">Accede a tu universo narrativo</p>
+    </div>
+
+    <div class="social-login">
+      <button type="button" class="btn-google" (click)="googleLogin()">
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt="Google logo"
+        />
+        Continuar con Google
+      </button>
+    </div>
+
+    <div class="divider">
+      <span>O</span>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="email">
+          <i class="fa-solid fa-envelope"></i>
+          Email
+        </label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="tu@email.com"
+          [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        />
+        <span
+          class="error-message"
+          *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        >
+          {{ getErrorMessage('email') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">
+          <i class="fa-solid fa-lock"></i>
+          Contraseña
+        </label>
+        <div class="password-field">
+          <input
+            id="password"
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="••••••••"
+            [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+          />
+          <button type="button" class="toggle-password" (click)="hidePassword = !hidePassword">
+            <i [class]="hidePassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+          </button>
+        </div>
+        <span
+          class="error-message"
+          *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        >
+          {{ getErrorMessage('password') }}
+        </span>
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="loginForm.invalid">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        Entrar
+      </button>
+
+      <div class="auth-footer">
+        <p>¿No tienes cuenta? <a routerLink="/register" class="link-neon">Regístrate aquí</a></p>
+      </div>
+    </form>
+  </div>
+</div>

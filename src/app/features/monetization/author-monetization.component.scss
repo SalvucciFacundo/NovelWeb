@@ -1,0 +1,317 @@
+.monetization-container {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+
+  h1 {
+    font-size: 2.5rem;
+    margin: 0;
+
+    .neon-text {
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    transition: all 0.3s;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      transition: all 0.3s;
+    }
+
+    .stat-content {
+      flex: 1;
+
+      .stat-label {
+        margin: 0 0 0.5rem 0;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-family: var(--font-sans);
+        text-transform: none;
+        letter-spacing: normal;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 2rem;
+        color: var(--text-primary);
+      }
+    }
+
+    &.earnings {
+      .stat-icon {
+        background: rgba(255, 215, 0, 0.1);
+        color: #ffd700;
+      }
+      &:hover .stat-icon {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+      }
+    }
+
+    &.monthly {
+      .stat-icon {
+        background: rgba(0, 243, 255, 0.1);
+        color: var(--neon-blue);
+      }
+      &:hover .stat-icon {
+        box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+      }
+    }
+
+    &.pending {
+      .stat-icon {
+        background: rgba(255, 165, 0, 0.1);
+        color: #ffa500;
+      }
+      &:hover .stat-icon {
+        box-shadow: 0 0 20px rgba(255, 165, 0, 0.3);
+      }
+    }
+
+    &.subscribers {
+      .stat-icon {
+        background: rgba(188, 19, 254, 0.1);
+        color: var(--neon-purple);
+      }
+      &:hover .stat-icon {
+        box-shadow: 0 0 20px rgba(188, 19, 254, 0.3);
+      }
+    }
+  }
+}
+
+.monetization-tabs {
+  ::ng-deep .mat-mdc-tab-labels {
+    background: var(--glass-bg);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border: 1px solid var(--glass-border);
+    border-bottom: none;
+  }
+
+  ::ng-deep .mat-mdc-tab-label {
+    color: var(--text-secondary);
+    font-family: var(--font-display);
+    letter-spacing: 1px;
+
+    &.mdc-tab--active {
+      color: var(--neon-blue);
+    }
+  }
+
+  ::ng-deep .mat-mdc-tab-body-wrapper {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    backdrop-filter: blur(10px);
+  }
+
+  .tab-content {
+    padding: 2rem;
+  }
+}
+
+.payments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .payment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+
+    .payment-info {
+      flex: 1;
+
+      .payment-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+
+        h3 {
+          margin: 0;
+          font-size: 1.1rem;
+        }
+
+        .payment-status {
+          padding: 0.25rem 0.75rem;
+          border-radius: 12px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-transform: uppercase;
+
+          &.completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid #10b981;
+          }
+
+          &.pending {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffa500;
+            border: 1px solid #ffa500;
+          }
+        }
+      }
+
+      .payment-date {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-sans);
+
+        i {
+          color: var(--neon-blue);
+        }
+      }
+    }
+
+    .payment-amount {
+      text-align: right;
+
+      h2 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1.75rem;
+        color: #ffd700;
+      }
+
+      .payment-method {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        font-family: var(--font-sans);
+      }
+    }
+  }
+}
+
+.novels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .novel-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    position: relative;
+
+    .rank-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+    }
+
+    .novel-info {
+      flex: 1;
+
+      h3 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1.2rem;
+      }
+
+      p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-family: var(--font-sans);
+        text-transform: none;
+        letter-spacing: normal;
+      }
+    }
+
+    .novel-earnings {
+      h2 {
+        margin: 0;
+        font-size: 1.75rem;
+        color: #ffd700;
+      }
+    }
+  }
+}
+
+.analytics-placeholder {
+  padding: 4rem;
+  text-align: center;
+
+  i {
+    font-size: 4rem;
+    color: var(--neon-blue);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    margin: 0 0 1rem 0;
+  }
+
+  p {
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}
+
+@media (max-width: 768px) {
+  .payment-item {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 1rem;
+
+    .payment-amount {
+      text-align: left !important;
+    }
+  }
+}

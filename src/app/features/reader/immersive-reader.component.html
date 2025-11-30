@@ -1,0 +1,163 @@
+<div class="immersive-reader" [class]="settings().theme">
+  <!-- Top Bar (minimal) -->
+  <div class="reader-topbar">
+    <button mat-icon-button (click)="goToChapterList()" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    
+    @if (novel() && chapter()) {
+      <div class="chapter-info">
+        <span class="novel-title">{{ novel()!.title }}</span>
+        <span class="separator">•</span>
+        <span class="chapter-number">Capítulo {{ chapter()!.number }}</span>
+      </div>
+    }
+
+    <div class="topbar-actions">
+      <button mat-icon-button (click)="toggleSettings()">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+      <button mat-icon-button (click)="toggleFullscreen()">
+        <i [class]="isFullscreen() ? 'fa-solid fa-compress' : 'fa-solid fa-expand'"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div class="settings-panel" [class.show]="showSettings()">
+    <div class="settings-content">
+      <h3>Configuración de Lectura</h3>
+
+      <div class="setting-group">
+        <label>Tamaño de Fuente: {{ settings().fontSize }}px</label>
+        <input 
+          type="range" 
+          min="14" 
+          max="28" 
+          step="2"
+          [ngModel]="settings().fontSize"
+          (ngModelChange)="settings.update(s => ({ ...s, fontSize: $event }))"
+          class="slider"
+        />
+      </div>
+
+      <div class="setting-group">
+        <label>Tipo de Fuente</label>
+        <select 
+          [ngModel]="settings().fontFamily"
+          (ngModelChange)="settings.update(s => ({ ...s, fontFamily: $event }))"
+          class="select-input">
+          @for (font of fontOptions; track font.value) {
+            <option [value]="font.value">
+              {{ font.label }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label>Tema</label>
+        <div class="theme-options">
+          @for (theme of themeOptions; track theme.value) {
+            <button 
+              class="theme-btn"
+              [class.active]="settings().theme === theme.value"
+              (click)="settings.update(s => ({ ...s, theme: theme.value as any }))">
+              {{ theme.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label>Interlineado: {{ settings().lineHeight }}</label>
+        <input 
+          type="range" 
+          min="1.4" 
+          max="2.2" 
+          step="0.2"
+          [ngModel]="settings().lineHeight"
+          (ngModelChange)="settings.update(s => ({ ...s, lineHeight: $event }))"
+          class="slider"
+        />
+      </div>
+
+      <div class="setting-group">
+        <label>Ancho Máximo: {{ settings().maxWidth }}px</label>
+        <input 
+          type="range" 
+          min="600" 
+          max="1200" 
+          step="100"
+          [ngModel]="settings().maxWidth"
+          (ngModelChange)="settings.update(s => ({ ...s, maxWidth: $event }))"
+          class="slider"
+        />
+      </div>
+
+      <button mat-flat-button class="btn-primary" (click)="saveSettings()">
+        <i class="fa-solid fa-floppy-disk"></i>
+        Guardar Configuración
+      </button>
+    </div>
+  </div>
+
+  <!-- Reader Content -->
+  @if (isLoading()) {
+    <div class="loading-state">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <p>Cargando capítulo...</p>
+    </div>
+  } @else if (chapter()) {
+    <div class="reader-content" [style.max-width.px]="settings().maxWidth">
+      <div class="chapter-header">
+        <h1 class="chapter-title">{{ chapter()!.title }}</h1>
+        <p class="chapter-meta">
+          <span>Capítulo {{ chapter()!.number }} de {{ allChapters().length }}</span>
+          @if (chapter()!.createdAt) {
+            <span class="separator">•</span>
+            <span>{{ chapter()!.createdAt | date:'dd/MM/yyyy' }}</span>
+          }
+        </p>
+      </div>
+
+      <div 
+        class="chapter-text"
+        [style.font-size.px]="settings().fontSize"
+        [style.font-family]="settings().fontFamily"
+        [style.line-height]="settings().lineHeight"
+        [style.text-align]="settings().textAlign"
+        [innerHTML]="chapter()!.content">
+      </div>
+
+      <!-- Chapter Navigation -->
+      <div class="chapter-navigation">
+        <button 
+          mat-stroked-button 
+          class="nav-btn"
+          [disabled]="!hasPreviousChapter()"
+          (click)="previousChapter()">
+          <i class="fa-solid fa-chevron-left"></i>
+          Capítulo Anterior
+        </button>
+
+        <button 
+          mat-stroked-button 
+          class="nav-btn"
+          [disabled]="!hasNextChapter()"
+          (click)="nextChapter()">
+          Siguiente Capítulo
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <i class="fa-solid fa-book-open"></i>
+      <p>Capítulo no encontrado</p>
+      <button mat-flat-button (click)="goToChapterList()">
+        Volver a la lista
+      </button>
+    </div>
+  }
+</div>

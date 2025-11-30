@@ -1,0 +1,31 @@
+<div class="history-container container">
+  <h1><i class="fa-solid fa-clock-rotate-left"></i> Continuar Leyendo</h1>
+
+  <div class="reading-grid">
+    <div *ngFor="let item of readingList" class="reading-card card">
+      <div class="card-cover">
+        <div class="placeholder-cover">
+          <i class="fa-solid fa-book"></i>
+        </div>
+        <div class="progress-overlay">
+          <div class="progress-bar" [style.width.%]="item.progressPercentage"></div>
+        </div>
+      </div>
+
+      <div class="card-content">
+        <h3>{{ item.novelTitle }}</h3>
+        <p class="chapter-info">
+          Capítulo {{ item.currentChapter }} de {{ item.totalChapters }}
+        </p>
+        <p class="last-read">
+          <i class="fa-solid fa-clock"></i>
+          {{ item.lastReadAt | date:'dd/MM/yyyy HH:mm' }}
+        </p>
+        <button mat-flat-button class="btn-primary" [routerLink]="['/reader/novel', item.novelId, 'chapter', item.currentChapter]">
+          <i class="fa-solid fa-play"></i>
+          Continuar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

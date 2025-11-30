@@ -1,0 +1,68 @@
+<div class="profile-container container">
+  <div class="profile-header">
+    <div class="avatar">
+      <i class="fa-solid fa-user-astronaut"></i>
+    </div>
+    <div class="user-info">
+      <h1>{{ user.name }}</h1>
+      <p class="email">{{ user.email }}</p>
+      <p class="join-date">Miembro desde {{ user.joinDate }}</p>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card card">
+      <i class="fa-solid fa-book stat-icon"></i>
+      <div class="stat-content">
+        <h3>{{ user.readingStats.novelsRead }}</h3>
+        <p>Novelas Leídas</p>
+      </div>
+    </div>
+    <div class="stat-card card">
+      <i class="fa-solid fa-file-lines stat-icon"></i>
+      <div class="stat-content">
+        <h3>{{ user.readingStats.chaptersRead }}</h3>
+        <p>Capítulos</p>
+      </div>
+    </div>
+    <div class="stat-card card">
+      <i class="fa-solid fa-clock stat-icon"></i>
+      <div class="stat-content">
+        <h3>{{ user.readingStats.hoursReading }}h</h3>
+        <p>Tiempo de Lectura</p>
+      </div>
+    </div>
+  </div>
+
+  <mat-tab-group class="profile-tabs">
+    <mat-tab label="Historial de Lectura">
+      <div class="tab-content">
+        <div *ngFor="let item of readingHistory" class="history-item card">
+          <div class="item-info">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.lastChapter }}</p>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="item.progress"></div>
+          </div>
+          <button mat-flat-button class="btn-primary">
+            <i class="fa-solid fa-book-open"></i>
+            Continuar
+          </button>
+        </div>
+      </div>
+    </mat-tab>
+    
+    <mat-tab label="Favoritos">
+      <div class="tab-content">
+        <div *ngFor="let fav of favorites" class="favorite-item card">
+          <i class="fa-solid fa-heart favorite-icon"></i>
+          <div class="item-info">
+            <h3>{{ fav.title }}</h3>
+            <p>por {{ fav.author }}</p>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

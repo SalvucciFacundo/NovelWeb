@@ -1,0 +1,120 @@
+<div class="auth-container">
+  <div class="auth-background"></div>
+  
+  <div class="auth-card">
+    <div class="auth-header">
+      <i class="fa-solid fa-user-astronaut header-icon"></i>
+      <h1>Crear <span class="neon-text">Cuenta</span></h1>
+      <p class="subtitle">Únete a la comunidad narrativa del futuro</p>
+    </div>
+
+    <div class="social-login">
+      <button type="button" class="btn-google" (click)="googleLogin()">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo">
+        Registrarse con Google
+      </button>
+    </div>
+
+    <div class="divider">
+      <span>O</span>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="email">
+          <i class="fa-solid fa-envelope"></i>
+          Email
+        </label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="tu@email.com"
+          [class.error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+        />
+        <span class="error-message" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+          {{ getErrorMessage('email') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">
+          <i class="fa-solid fa-lock"></i>
+          Contraseña
+        </label>
+        <div class="password-field">
+          <input
+            id="password"
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="••••••••"
+            [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+          />
+          <button type="button" class="toggle-password" (click)="hidePassword = !hidePassword">
+            <i [class]="hidePassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+          </button>
+        </div>
+        <span class="error-message" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+          {{ getErrorMessage('password') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">
+          <i class="fa-solid fa-lock"></i>
+          Confirmar Contraseña
+        </label>
+        <div class="password-field">
+          <input
+            id="confirmPassword"
+            [type]="hideConfirmPassword ? 'password' : 'text'"
+            formControlName="confirmPassword"
+            placeholder="••••••••"
+            [class.error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched"
+          />
+          <button type="button" class="toggle-password" (click)="hideConfirmPassword = !hideConfirmPassword">
+            <i [class]="hideConfirmPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+          </button>
+        </div>
+        <span class="error-message" *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+          {{ getErrorMessage('confirmPassword') }}
+        </span>
+      </div>
+
+      <div class="form-group role-selector">
+        <label>
+          <i class="fa-solid fa-user-tag"></i>
+          Selecciona tu rol
+        </label>
+        <div class="role-options">
+          <label class="role-option" [class.selected]="registerForm.get('role')?.value === 'reader'">
+            <input type="radio" formControlName="role" value="reader" />
+            <div class="role-card">
+              <i class="fa-solid fa-book-open"></i>
+              <h3>Lector</h3>
+              <p>Explora y disfruta miles de historias</p>
+            </div>
+          </label>
+
+          <label class="role-option" [class.selected]="registerForm.get('role')?.value === 'author'">
+            <input type="radio" formControlName="role" value="author" />
+            <div class="role-card">
+              <i class="fa-solid fa-pen-nib"></i>
+              <h3>Autor</h3>
+              <p>Crea y publica tus propias novelas</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="registerForm.invalid">
+        <i class="fa-solid fa-rocket"></i>
+        Registrarse
+      </button>
+
+      <div class="auth-footer">
+        <p>¿Ya tienes cuenta? <a routerLink="/login" class="link-neon">Inicia sesión aquí</a></p>
+      </div>
+    </form>
+  </div>
+</div>

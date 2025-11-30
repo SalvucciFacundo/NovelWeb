@@ -1,0 +1,355 @@
+.achievements-container {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.achievements-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 3rem;
+
+  @media (max-width: 968px) {
+    flex-direction: column;
+  }
+
+  .header-content {
+    flex: 1;
+
+    h1 {
+      font-size: 2.5rem;
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      i {
+        color: #ffd700;
+      }
+
+      .neon-text {
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin: 0;
+      font-family: var(--font-sans);
+      text-transform: none;
+      letter-spacing: normal;
+    }
+  }
+
+  .level-card {
+    min-width: 300px;
+    padding: 1.5rem;
+
+    .level-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+
+      .level-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 1.25rem;
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        border-radius: 50px;
+        color: var(--space-black);
+        font-weight: 700;
+        font-family: var(--font-display);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+
+        i {
+          font-size: 1.2rem;
+        }
+      }
+
+      .points {
+        color: var(--text-secondary);
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+      }
+    }
+
+    .level-progress {
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+
+      ::ng-deep .mdc-linear-progress__bar-inner {
+        border-color: #ffd700 !important;
+        background: linear-gradient(90deg, #ffd700, #ffed4e);
+      }
+    }
+  }
+}
+
+.achievements-tabs {
+  ::ng-deep .mat-mdc-tab-labels {
+    background: var(--glass-bg);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border: 1px solid var(--glass-border);
+    border-bottom: none;
+  }
+
+  ::ng-deep .mat-mdc-tab-label {
+    color: var(--text-secondary);
+    font-family: var(--font-display);
+    letter-spacing: 1px;
+
+    &.mdc-tab--active {
+      color: #ffd700;
+    }
+  }
+
+  ::ng-deep .mat-mdc-tab-body-wrapper {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    backdrop-filter: blur(10px);
+  }
+
+  .tab-content {
+    padding: 2rem;
+  }
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.achievement-card {
+  padding: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #9ca3af;
+    transition: all 0.3s;
+  }
+
+  &.common::before {
+    background: #9ca3af;
+  }
+
+  &.rare::before {
+    background: #3b82f6;
+  }
+
+  &.epic::before {
+    background: #a855f7;
+  }
+
+  &.legendary::before {
+    background: linear-gradient(180deg, #ffd700, #ffed4e);
+  }
+
+  &.unlocked {
+    background: rgba(255, 255, 255, 0.03);
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.15);
+    }
+  }
+
+  &:not(.unlocked) {
+    opacity: 0.6;
+
+    .achievement-icon {
+      filter: grayscale(50%);
+    }
+  }
+
+  .achievement-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.3s;
+
+    &.locked {
+      opacity: 0.5;
+    }
+
+    .unlock-badge {
+      position: absolute;
+      bottom: -5px;
+      right: -5px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 3px solid var(--glass-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    }
+  }
+
+  .achievement-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .achievement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+      gap: 1rem;
+
+      h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        color: var(--text-primary);
+      }
+
+      .rarity-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: white;
+        white-space: nowrap;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    .description {
+      margin: 0 0 auto 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-family: var(--font-sans);
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .achievement-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--glass-border);
+
+      .points {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #ffd700;
+        font-weight: 600;
+        font-family: var(--font-sans);
+
+        i {
+          font-size: 1rem;
+        }
+      }
+
+      .progress-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-family: var(--font-sans);
+
+        .mini-progress {
+          width: 80px;
+          height: 6px;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 3px;
+          overflow: hidden;
+
+          .mini-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 3px;
+            transition: width 0.3s;
+          }
+        }
+      }
+
+      .unlock-date {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-family: var(--font-sans);
+
+        i {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+// Rarity glow effects
+.achievement-card.unlocked {
+  &.legendary:hover {
+    box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+  }
+
+  &.epic:hover {
+    box-shadow: 0 10px 40px rgba(168, 85, 247, 0.2);
+  }
+
+  &.rare:hover {
+    box-shadow: 0 10px 40px rgba(59, 130, 246, 0.2);
+  }
+}
+
+@media (max-width: 768px) {
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    .achievement-content .achievement-header {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .achievement-footer {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+}

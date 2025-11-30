@@ -1,0 +1,110 @@
+<div class="monetization-container container">
+  <div class="page-header">
+    <h1>Panel de <span class="neon-text">Monetización</span></h1>
+    <button mat-flat-button class="btn-primary" routerLink="/monetization/settings">
+      <i class="fa-solid fa-gear"></i>
+      Configurar
+    </button>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card card earnings">
+      <div class="stat-icon">
+        <i class="fa-solid fa-coins"></i>
+      </div>
+      <div class="stat-content">
+        <p class="stat-label">Ganancias Totales</p>
+        <h2>${{ stats.totalEarnings | number:'1.2-2' }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card card monthly">
+      <div class="stat-icon">
+        <i class="fa-solid fa-calendar-days"></i>
+      </div>
+      <div class="stat-content">
+        <p class="stat-label">Este Mes</p>
+        <h2>${{ stats.monthlyEarnings | number:'1.2-2' }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card card pending">
+      <div class="stat-icon">
+        <i class="fa-solid fa-clock"></i>
+      </div>
+      <div class="stat-content">
+        <p class="stat-label">Pendiente</p>
+        <h2>${{ stats.pendingPayments | number:'1.2-2' }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card card subscribers">
+      <div class="stat-icon">
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <div class="stat-content">
+        <p class="stat-label">Suscriptores Activos</p>
+        <h2>{{ stats.activeSubscribers }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Tabs -->
+  <mat-tab-group class="monetization-tabs">
+    <mat-tab label="Historial de Pagos">
+      <div class="tab-content">
+        <div class="payments-list">
+          <div *ngFor="let payment of recentPayments" class="payment-item card">
+            <div class="payment-info">
+              <div class="payment-header">
+                <h3>{{ payment.description }}</h3>
+                <span class="payment-status" [class]="payment.status">
+                  {{ payment.status === 'completed' ? 'Completado' : 'Pendiente' }}
+                </span>
+              </div>
+              <p class="payment-date">
+                <i class="fa-solid fa-calendar"></i>
+                {{ payment.date | date:'dd/MM/yyyy' }}
+              </p>
+            </div>
+            <div class="payment-amount">
+              <h2>${{ payment.amount | number:'1.2-2' }}</h2>
+              <p class="payment-method">
+                <i [class]="payment.method === 'stripe' ? 'fa-brands fa-stripe' : 'fa-solid fa-credit-card'"></i>
+                {{ payment.method === 'stripe' ? 'Stripe' : 'MercadoPago' }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Novelas Más Rentables">
+      <div class="tab-content">
+        <div class="novels-list">
+          <div *ngFor="let novel of topNovels; let i = index" class="novel-item card">
+            <div class="rank-badge">{{ i + 1 }}</div>
+            <div class="novel-info">
+              <h3>{{ novel.title }}</h3>
+              <p>{{ novel.subscribers }} suscriptores activos</p>
+            </div>
+            <div class="novel-earnings">
+              <h2>${{ novel.earnings | number:'1.2-2' }}</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Análisis">
+      <div class="tab-content">
+        <div class="analytics-placeholder card">
+          <i class="fa-solid fa-chart-line"></i>
+          <h3>Gráficos de Análisis</h3>
+          <p>Próximamente: Gráficos de ingresos, tendencias y proyecciones</p>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

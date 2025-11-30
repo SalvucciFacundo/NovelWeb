@@ -1,0 +1,98 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content container">
+      <h1 class="hero-title">Descubre Mundos <span class="neon-text">Infinitos</span></h1>
+      <p class="hero-subtitle">La plataforma de novelas web del futuro. Lee, escribe y conecta.</p>
+      <div class="hero-actions">
+        <button mat-flat-button class="btn-primary glow-effect" routerLink="/library">
+          <i class="fa-solid fa-book-open"></i>
+          Comenzar a Leer
+        </button>
+        @if (!user()) {
+          <button mat-stroked-button class="btn-outline" routerLink="/register">
+            <i class="fa-solid fa-pen-nib"></i>
+            Convertirse en Autor
+          </button>
+        } @else {
+          <button mat-stroked-button class="btn-outline" routerLink="/dashboard">
+            <i class="fa-solid fa-pen-nib"></i>
+            Panel de Autor
+          </button>
+        }
+      </div>
+    </div>
+    <div class="hero-background"></div>
+  </section>
+
+  <!-- Featured Section -->
+  <section class="featured-section container">
+    <h2 class="section-title">Novelas Destacadas</h2>
+    
+    @if (featuredNovels().length === 0) {
+      <div class="empty-state">
+        <i class="fa-solid fa-book-open"></i>
+        <p>No hay novelas destacadas aún</p>
+        @if (user()) {
+          <button mat-flat-button routerLink="/dashboard">
+            ¡Sé el primero en publicar!
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="novels-grid">
+        @for (novel of featuredNovels(); track novel.id) {
+          <div class="novel-card card" [routerLink]="['/reader', novel.id, 'chapter', '1']">
+            <div class="card-image">
+              @if (novel.coverUrl) {
+                <img [src]="novel.coverUrl" [alt]="novel.title" class="cover-img">
+              } @else {
+                <div class="placeholder-cover">
+                  <i class="fa-solid fa-book-journal-whills"></i>
+                </div>
+              }
+              <div class="overlay"></div>
+            </div>
+            <div class="card-content">
+              <h3>{{ novel.title }}</h3>
+              <p class="author">por {{ novel.authorName || 'Autor Desconocido' }}</p>
+              <p class="synopsis">{{ novel.synopsis }}</p>
+              <div class="tags">
+                @for (tag of novel.genres.slice(0, 3); track tag) {
+                  <span class="tag">{{ tag }}</span>
+                }
+              </div>
+              <div class="stats">
+                @if (novel.views) {
+                  <span><i class="fa-solid fa-eye"></i> {{ novel.views }}</span>
+                }
+                @if (novel.rating && novel.rating > 0) {
+                  <span><i class="fa-solid fa-star"></i> {{ novel.rating.toFixed(1) }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>¿Tienes una historia que contar?</h2>
+      <p>Únete a miles de autores y publica tu primera novela hoy.</p>
+      @if (!user()) {
+        <button mat-flat-button class="btn-secondary glow-effect-purple" routerLink="/register">
+          <i class="fa-solid fa-rocket"></i>
+          Comenzar Ahora
+        </button>
+      } @else {
+        <button mat-flat-button class="btn-secondary glow-effect-purple" routerLink="/dashboard">
+          <i class="fa-solid fa-rocket"></i>
+          Ir al Panel de Autor
+        </button>
+      }
+    </div>
+  </section>
+</div>
